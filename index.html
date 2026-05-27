@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glass Prompt Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="preview-stage">
+      <div class="preview-top">
+        <div><p>Glass Prompt Studio</p><h1>动态玻璃识别 UI</h1></div>
+      </div>
+      <div class="device-frame" id="captureArea">
+        <canvas class="pano-canvas" id="panoCanvas" aria-hidden="true"></canvas>
+        <div class="scene-art"></div>
+        <div class="glass-prompt" id="glassPrompt">
+          <i class="glass-diffusion"></i><i class="glass-grain"></i>
+          <p id="previewTitle" class="prompt-title">“Hi Kannan”</p>
+          <p id="previewSubtitle" class="prompt-subtitle">What breed is this cat?</p>
+          <span id="glassRadiusHandle" class="glass-radius-handle" aria-hidden="true"></span>
+        </div>
+        <span id="glassResizeHandle" class="glass-resize-handle" aria-hidden="true"></span>
+      </div>
+    </section>
+    <aside class="generator-panel">
+      <header><p>Parameters</p><h2>参数默认折叠</h2></header>
+      <details><summary>文字</summary><label>主提示<input id="titleText" type="text" value="“Hi Kannan”"></label><label>副提示<input id="subtitleText" type="text" value="What breed is this cat?"></label></details>
+      <details><summary>背景</summary><div class="builtin-hdri"><p>内置 HDRI</p><div class="hdri-grid"><button class="hdri-option" type="button" data-hdri="city.exr">城市</button><button class="hdri-option" type="button" data-hdri="courtyard.exr">庭院</button><button class="hdri-option" type="button" data-hdri="forest.exr">森林</button><button class="hdri-option" type="button" data-hdri="interior.exr">室内</button><button class="hdri-option" type="button" data-hdri="night.exr">夜景</button><button class="hdri-option" type="button" data-hdri="studio.exr">影棚</button><button class="hdri-option" type="button" data-hdri="sunrise.exr">日出</button><button class="hdri-option" type="button" data-hdri="sunset.exr">日落</button></div></div><div id="panoramaControls"></div><label>图片 / HDRI(.hdr/.exr) 背景<input id="backgroundImage" type="file" accept="image/*,.hdr,.exr"></label><button id="resetBackground" type="button">重置背景</button></details>
+      <details><summary>基础玻璃</summary><label class="toggle">等比缩放<input id="proportionalScale" type="checkbox"><span></span></label><div id="basicControls"></div></details>
+      <details><summary>弥散颜色</summary><div class="swatches"><button class="swatch active" data-palette="aurora" style="--a:#5cdcff;--b:#f78aff;--c:#ffcd78"></button><button class="swatch" data-palette="coral" style="--a:#ff8674;--b:#ffd78b;--c:#67cdff"></button><button class="swatch" data-palette="jade" style="--a:#5ee6b8;--b:#7cbeff;--c:#ffeb9c"></button><button class="swatch" data-palette="violet" style="--a:#a08fff;--b:#ff7ad5;--c:#7ae5ff"></button></div><div id="diffusionControls"></div></details>
+      <details><summary>展开动画</summary><label class="toggle">启用动画<input id="animationToggle" type="checkbox" checked><span></span></label><div class="segments"><button class="active" data-expand="grow">柔和</button><button data-expand="rise">上浮</button><button data-expand="wipe">横展</button><button data-expand="fold">折叠</button></div><div class="segments"><button class="active" data-easing="standard">标准</button><button data-easing="smooth">顺滑</button><button data-easing="off">关闭</button><button data-easing="spring">弹性</button></div><label>展开秒数 <strong id="secondsValue">3.0</strong>s<input id="seconds" type="number" min="0.2" max="8" step="0.1" value="3.0"></label><div id="animControls"></div></details>
+      <details><summary>导出</summary><div class="segments"><button class="active" data-export="single">单张</button><button data-export="sequence">PNG序列</button></div><label>帧率 <strong id="fpsValue">18</strong>fps<div class="range-pair"><input id="fps" type="range" min="8" max="30" value="18"><input id="fpsNumber" type="number" min="8" max="30" value="18"></div></label><a id="exportLink" hidden>下载导出文件</a></details>
+      <details><summary>位置</summary><div class="positions"><button data-pos="tl">左上</button><button data-pos="tr">右上</button><button data-pos="bl">左下</button><button data-pos="br">右下</button></div></details>
+      <footer><button id="randomize">随机</button><button id="copyCss">复制CSS</button><button id="exportImage">导出图片</button><button id="exportVideo">导出AVI</button></footer>
+    </aside>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="./script.js?v=proportional-scale-1" defer></script>
+</body>
+</html>
